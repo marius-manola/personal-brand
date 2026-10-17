@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { track } from '@vercel/analytics';
+import { contactUrl } from '@/app/data/learn-ai';
 
 function storedId(storage: Storage, key: string) {
   try {
@@ -99,18 +100,20 @@ export default function SiteAnalytics() {
     send({ type: 'view', slug, path, ms: 0, ref, src, sid, vid, scroll: maxScroll });
     track('page_view', { slug });
 
-    const offerLinks = [...document.querySelectorAll<HTMLAnchorElement>('a[href="/learn-ai"], a[href^="/learn-ai?"]')];
+    const offerLinkSelector = `a[href="/learn-ai"], a[href^="/learn-ai?"], a[href="${contactUrl}"]`;
+    const offerLinks = [...document.querySelectorAll<HTMLAnchorElement>(offerLinkSelector)];
     const impressed = new Set<Element>();
     const observer = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting || impressed.has(entry.target)) continue;
         impressed.add(entry.target);
-        send({ type: 'cta_impression', slug, path, ms: 0, ref, src, sid, vid, landingSlug, name: 'learn-ai' });
+        const name = entry.target.getAttribute('href') === contactUrl ? 'consultation-booking' : 'learn-ai';
+        send({ type: 'cta_impression', slug, path, ms: 0, ref, src, sid, vid, landingSlug, name });
       }
     }, { threshold: 0.4 }) : null;
     offerLinks.forEach((link) => observer?.observe(link));
     const onClick = (event: MouseEvent) => {
-      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href="/learn-ai"], a[href^="/learn-ai?"]');
+      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>(offerLinkSelector);
       if (!link) return;
       send({ type: 'cta_click', slug, path, ms: 0, ref, src, sid, vid, landingSlug, name: link.textContent?.trim().slice(0, 100) || 'learn-ai' });
       track('cta_click', { slug, landingSlug });

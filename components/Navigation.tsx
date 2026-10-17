@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { contactUrl, consultationRate } from '@/app/data/learn-ai';
 
 const navItems = [
   { path: '/', label: 'home' },
@@ -29,6 +30,9 @@ const NavLinks = ({ onClick }: { onClick?: () => void }) => {
           {item.label}
         </Link>
       ))}
+      <a href={contactUrl} className="nav-link" onClick={onClick}>
+        Consultations · {consultationRate}
+      </a>
     </div>
   );
 };

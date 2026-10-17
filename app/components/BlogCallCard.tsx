@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { spotsNote } from '@/app/data/learn-ai';
+import { contactUrl, consultationRate, offer, spotsNote } from '@/app/data/learn-ai';
 
 export default function BlogCallCard() {
   return (
@@ -19,7 +19,9 @@ export default function BlogCallCard() {
         solutions, get the right help to move from idea to a system you own.
       </p>
       {spotsNote ? <p className="blog-call-spots">{spotsNote}.</p> : null}
-      <Link href="/learn-ai" className="blog-call-cta">Explore AI services</Link>
+      <p>1:1 AI consultations · {consultationRate}</p>
+      <a href={contactUrl} className="blog-call-cta">{offer.ctaLabel}</a>
+      <p><Link href="/learn-ai">Explore AI services</Link></p>
     </aside>
   );
 }

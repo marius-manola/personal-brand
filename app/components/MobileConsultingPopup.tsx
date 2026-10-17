@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import { contactUrl, consultationRate, offer } from '@/app/data/learn-ai';
 
 const REVEAL_PROGRESS = 0.05;
 
@@ -53,31 +53,31 @@ export default function MobileConsultingPopup() {
   return (
     <aside
       className={`mobile-consult-pop${visible ? ' mobile-consult-pop-visible' : ''}`}
-      aria-label="AI services for companies"
+      aria-label="AI consultations"
       aria-hidden={!visible}
     >
       <button
         type="button"
         className="mobile-consult-close"
         onClick={dismiss}
-        aria-label="Dismiss AI services offer"
+        aria-label="Dismiss consultation offer"
         tabIndex={visible ? 0 : -1}
       >
         <span aria-hidden="true">×</span>
       </button>
       <div className="mobile-consult-mark" aria-hidden="true">1:1</div>
       <div className="mobile-consult-copy">
-        <p>AI services for companies</p>
-        <h2>From AI idea to working system.</h2>
-        <span>Training, implementation, and custom solutions.</span>
+        <p>1:1 AI consultations</p>
+        <h2>{consultationRate}</h2>
+        <span>Practical advice for your AI project.</span>
       </div>
-      <Link
-        href="/learn-ai"
+      <a
+        href={contactUrl}
         className="mobile-consult-link"
         tabIndex={visible ? 0 : -1}
       >
-        Explore services <span aria-hidden="true">→</span>
-      </Link>
+        {offer.ctaLabel} <span aria-hidden="true">→</span>
+      </a>
     </aside>
   );
 }

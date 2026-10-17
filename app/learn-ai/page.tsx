@@ -2,21 +2,17 @@ import type { Metadata, Viewport } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import Copyright from '@/app/components/Copyright';
-import QualifyForm from '@/app/components/QualifyForm';
 import {
-  contactEmail,
+  contactAddressHint,
+  contactUrl,
+  consultationRate,
   engagementProcess,
   orangeCase,
   offer,
-  projectChoices,
-  qualifier,
   quietLinks,
   serviceTracks,
   spotsNote,
   studentProof,
-  teamSizeChoices,
-  timelineChoices,
-  usageChoices,
 } from '@/app/data/learn-ai';
 import styles from './learn-ai.module.css';
 import { SITE_URL } from '@/lib/site';
@@ -24,11 +20,11 @@ import { SITE_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'AI Services for Companies — Marius Manolachi',
   description:
-    'Practical AI training, workflow implementation, and custom AI solutions for companies—from the first opportunity to a working system your team can own.',
+    `AI consultations: ${consultationRate}. Book on Cal.com for practical advice on AI training, workflow implementation, and custom solutions for your company.`,
   alternates: { canonical: '/learn-ai' },
   openGraph: {
     title: 'From AI Idea to Working System',
-    description: 'Training, workflow implementation, and custom AI solutions for companies.',
+    description: `AI consultations: ${consultationRate}. Training, workflow implementation, and custom AI solutions for companies.`,
     url: `${SITE_URL}/learn-ai`,
     siteName: 'Marius Manolachi',
     locale: 'en_US',
@@ -45,7 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'From AI Idea to Working System',
-    description: 'Training, workflow implementation, and custom AI solutions for companies.',
+    description: `AI consultations: ${consultationRate}. Training, workflow implementation, and custom AI solutions for companies.`,
     creator: '@mariusmanolachi',
     images: ['/og-ai-services.png'],
   },
@@ -68,7 +64,7 @@ export default function LearnAI() {
           MM
         </Link>
         <span className={styles.navLabel}>AI services</span>
-        <a href="#apply" className={styles.navCta}>Tell me what you need</a>
+        <a href={contactUrl} className={styles.navCta}>Book 30 min · $30</a>
       </nav>
 
       <main id="main">
@@ -97,8 +93,8 @@ export default function LearnAI() {
             </p>
 
             <div className={styles.heroActions}>
-              <a href="#apply" className={styles.primaryCta}>
-                {offer.ctaLabel} <span aria-hidden="true">↘</span>
+              <a href={contactUrl} className={styles.primaryCta}>
+                {offer.ctaLabel} <span aria-hidden="true">→</span>
               </a>
               <span className={styles.availability}>{spotsNote || 'Now booking'}</span>
             </div>
@@ -197,24 +193,15 @@ export default function LearnAI() {
           </ol>
         </section>
 
-        <section id="apply" className={styles.apply} aria-label="AI services intake">
-          <QualifyForm
-            heading={qualifier.heading}
-            intro={qualifier.intro}
-            spotsNote={spotsNote || undefined}
-            fields={qualifier.fields}
-            projectChoices={projectChoices}
-            teamSizeChoices={teamSizeChoices}
-            usageChoices={usageChoices}
-            timelineChoices={timelineChoices}
-            nextLabel={qualifier.nextLabel}
-            backLabel={qualifier.backLabel}
-            submitLabel={qualifier.submitLabel}
-            submitting={qualifier.submitting}
-            booked={qualifier.booked}
-            error={qualifier.error}
-            contactEmail={contactEmail}
-          />
+        <section id="apply" className={styles.apply} aria-labelledby="contact-heading">
+          <div className={styles.contactCard}>
+            <h2 id="contact-heading">AI consultations: {consultationRate}.</h2>
+            <p>Bring your AI questions, a workflow you want to improve, or an idea you want to build. We’ll work through your next steps together. Choose a time on Cal.com.</p>
+            <a href={contactUrl} className={styles.primaryCta}>
+              {offer.ctaLabel} <span aria-hidden="true">→</span>
+            </a>
+            <p className={styles.contactEmail}>For company projects, email me at <strong>{contactAddressHint}</strong>.</p>
+          </div>
         </section>
       </main>
 
