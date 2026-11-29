@@ -2,10 +2,10 @@ import { SITE_URL } from '@/lib/site';
 
 export const about = {
   title: 'About',
-  subtitle: 'AI consultant',
+  subtitle: 'Builder, teacher, writer',
   leadPrefix: "I'm ",
   leadSuffix:
-    ' years old, born and raised in Moldova. I help companies move from AI interest to useful capability: training teams, implementing workflows, and building custom AI solutions when the work calls for it.',
+    " years old, born and raised in Moldova. I build education software, write long essays on how learning works, and teach what I figure out along the way. I'm currently building NotClass, a platform for people who want to understand the fields that run the world rather than skim over them.",
 };
 
 export const facts: Array<{ text: string; href?: string; label?: string }> = [
@@ -60,12 +60,12 @@ export const personJsonLd = {
   name: 'Marius Manolachi',
   url: `${SITE_URL}/about`,
   image: `${SITE_URL}/marius.jpg`,
-  jobTitle: 'AI consultant',
+  jobTitle: 'Founder, NotClass',
   description:
-    'AI consultant and builder who trains teams, implements AI workflows, and creates custom AI solutions for companies.',
+    'Founder of NotClass, essayist on education and learning, and teacher of 100,000+ students on Udemy. Previously built TryUncle; spoke at the OECD on AI and education.',
   sameAs,
-  knowsAbout: ['AI consulting', 'AI training', 'AI workflow implementation', 'AI agents', 'AI product building'],
+  knowsAbout: ['Education', 'Learning theory', 'Constructionism', 'AI', 'Startups', 'Writing', 'Teaching'],
 };
 
 export const description =
-  'Marius Manolachi is an AI consultant and builder who provides company training, workflow implementation, and custom AI solutions. He has taught 109,753 students on Udemy, spoken at the OECD on AI and education, is building NotClass, and previously built TryUncle.';
+  'Marius Manolachi is a 20-year-old builder and writer from Moldova. He is building NotClass, has taught 109,753 students on Udemy, runs a 39k-member Claude Code community, and spoke at the OECD on AI and education.';

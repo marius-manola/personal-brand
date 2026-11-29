@@ -30,9 +30,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: '/blog/:file.png', destination: '/blog/:file.webp', permanent: true },
-      { source: '/blog/:file.jpg', destination: '/blog/:file.webp', permanent: true },
-      { source: '/blog/:file.jpeg', destination: '/blog/:file.webp', permanent: true },
+      { source: '/learn-ai', destination: '/', permanent: true },
+      { source: '/blog', destination: '/', permanent: true },
+      { source: '/blog/:path*', destination: '/', permanent: true },
     ];
   },
 };

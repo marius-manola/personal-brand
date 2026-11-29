@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import MobileNavigation, { DesktopNavigation } from '@/components/Navigation';
 import { about, facts, personJsonLd, description } from '@/app/data/about';
 import Age from '@/app/components/Age';
@@ -64,14 +63,6 @@ export default function About() {
                     </li>
                   ))}
                 </ul>
-
-                <p className="page-body">
-                  If your company needs help with AI, start with{' '}
-                  <Link href="/learn-ai" className="inline-link">
-                    AI services
-                  </Link>
-                  . Bring the problem, the workflow, or the idea.
-                </p>
               </section>
 
               <footer className="page-footer">

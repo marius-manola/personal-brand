@@ -3,7 +3,6 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { track } from '@vercel/analytics';
-import { contactUrl } from '@/app/data/learn-ai';
 
 function storedId(storage: Storage, key: string) {
   try {
@@ -90,8 +89,6 @@ export default function SiteAnalytics() {
     const ref = document.referrer || '';
     const src = landingSource();
     rememberLanding(pathname, src);
-    let landingSlug = slug;
-    try { landingSlug = window.sessionStorage.getItem('mm_landing_slug') || slug; } catch { /* keep current */ }
     let last = Date.now();
     let visible = document.visibilityState === 'visible';
     let left = false;
@@ -99,26 +96,6 @@ export default function SiteAnalytics() {
 
     send({ type: 'view', slug, path, ms: 0, ref, src, sid, vid, scroll: maxScroll });
     track('page_view', { slug });
-
-    const offerLinkSelector = `a[href="/learn-ai"], a[href^="/learn-ai?"], a[href="${contactUrl}"]`;
-    const offerLinks = [...document.querySelectorAll<HTMLAnchorElement>(offerLinkSelector)];
-    const impressed = new Set<Element>();
-    const observer = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting || impressed.has(entry.target)) continue;
-        impressed.add(entry.target);
-        const name = entry.target.getAttribute('href') === contactUrl ? 'consultation-booking' : 'learn-ai';
-        send({ type: 'cta_impression', slug, path, ms: 0, ref, src, sid, vid, landingSlug, name });
-      }
-    }, { threshold: 0.4 }) : null;
-    offerLinks.forEach((link) => observer?.observe(link));
-    const onClick = (event: MouseEvent) => {
-      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>(offerLinkSelector);
-      if (!link) return;
-      send({ type: 'cta_click', slug, path, ms: 0, ref, src, sid, vid, landingSlug, name: link.textContent?.trim().slice(0, 100) || 'learn-ai' });
-      track('cta_click', { slug, landingSlug });
-    };
-    document.addEventListener('click', onClick);
 
     const onScroll = () => {
       maxScroll = Math.max(maxScroll, scrollDepth());
@@ -155,8 +132,6 @@ export default function SiteAnalytics() {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('scroll', onScroll);
-      document.removeEventListener('click', onClick);
-      observer?.disconnect();
       flush('leave');
     };
   }, [pathname]);
