@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import MobileNavigation, { DesktopNavigation } from '@/components/Navigation';
+import PaperDefs from '@/components/paper/PaperDefs';
+import PaperPlate from '@/components/paper/PaperPlate';
+import EssayRow from '@/components/paper/EssayRow';
+import { sceneFor } from '@/lib/paper/engine';
 import { getEssayById, getAllEssays } from '@/lib/server/essays.server';
 
 interface PageProps {
@@ -43,22 +47,35 @@ export default async function EssayPage({ params }: PageProps) {
     day: 'numeric'
   });
 
+  const all = await getAllEssays();
+  const index = all.findIndex((e) => e.id === essay.id);
+  const newer = index > 0 ? all[index - 1] : undefined;
+  const older = index >= 0 && index < all.length - 1 ? all[index + 1] : undefined;
+  const scene = sceneFor(essay.id);
+
   return (
     <>
       <MobileNavigation />
-      
+      <PaperDefs />
+
       <div className="page-shell" style={{ scrollbarGutter: 'stable' }}>
         <div className="flex justify-center">
           <main className="page-main">
             <div className="page-stack">
-              <header className="page-header">
-                <h1 className="page-title">
-                  {essay.metadata.title}
-                </h1>
-                <div className="page-subtitle">
-                  {essay.metadata.kind === 'essay' ? `Essay · ${formattedDate}` : formattedDate}
-                </div>
-              </header>
+              <div className="paper-cover-head">
+                <figure className="paper-cover">
+                  <PaperPlate scene={essay.id} />
+                  <figcaption className="paper-caption">Plate {all.length - index}. {scene.note}.</figcaption>
+                </figure>
+                <header className="page-header">
+                  <h1 className="page-title">
+                    {essay.metadata.title}
+                  </h1>
+                  <div className="page-subtitle">
+                    {essay.metadata.kind === 'essay' ? `Essay · ${formattedDate}` : formattedDate}
+                  </div>
+                </header>
+              </div>
 
               <div className="prose prose-sm whitespace-pre-wrap
                 [&>*]:mt-0 
@@ -92,6 +109,20 @@ export default async function EssayPage({ params }: PageProps) {
                 [&>ol:has(li[value])]:space-y-3">
                 <MDXRemote source={essay.content} />
               </div>
+
+              <div className="paper-colophon">
+                <span>The picture above is cut from {scene.layers.length} sheets of paper.</span>
+                <div className="paper-sheets" aria-hidden="true">
+                  {scene.layers.map((l, i) => <span key={i} style={{ background: l.c }} />)}
+                </div>
+              </div>
+
+              {(newer || older) && (
+                <ul className="paper-list" aria-label="Keep reading">
+                  {newer && <EssayRow essay={newer} label="Newer" />}
+                  {older && <EssayRow essay={older} label="Older" />}
+                </ul>
+              )}
 
               <footer className="page-footer">
                 <p>

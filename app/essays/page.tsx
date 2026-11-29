@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import MobileNavigation, { DesktopNavigation } from '@/components/Navigation';
-import Link from 'next/link';
+import PaperDefs from '@/components/paper/PaperDefs';
+import EssayRow from '@/components/paper/EssayRow';
 import { getAllEssays } from '@/lib/server/essays.server';
 import Copyright from '../components/Copyright';
 
@@ -16,6 +17,7 @@ export default async function EssaysPage() {
   return (
     <>
       <MobileNavigation />
+      <PaperDefs />
 
       <div className="page-shell" style={{ scrollbarGutter: 'stable' }}>
         <div className="flex justify-center">
@@ -28,29 +30,11 @@ export default async function EssaysPage() {
                 <p className="page-subtitle">Long essays and 1am thoughts</p>
               </header>
 
-              <section>
-                {essays.map((essay, index) => (
-                  <Link key={essay.id} href={`/essays/${essay.id}`} className="block group">
-                    <article className={`list-row ${index !== essays.length - 1 ? 'section-divider' : ''}`}>
-                      <div className="flex justify-between items-baseline">
-                        <h2 className="text-[1.03rem] font-normal leading-relaxed group-hover:text-[hsl(var(--muted-foreground))] transition-colors">
-                          {essay.metadata.title}
-                        </h2>
-                        <div className="text-[0.68rem] uppercase tracking-[0.12em] text-[hsl(var(--muted-foreground))] ml-4 flex-shrink-0">
-                          {essay.metadata.displayDate ?? new Date(essay.metadata.date).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric'
-                          })}
-                        </div>
-                      </div>
-                      {essay.metadata.kind === 'essay' && (
-                        <span className="text-[0.68rem] uppercase tracking-[0.12em] text-[hsl(var(--muted-foreground))]">Essay</span>
-                      )}
-                    </article>
-                  </Link>
+              <ul className="paper-list">
+                {essays.map((essay) => (
+                  <EssayRow key={essay.id} essay={essay} label={essay.metadata.kind === 'essay' ? 'Essay' : undefined} />
                 ))}
-              </section>
+              </ul>
 
               <footer className="page-footer">
                 <p>
