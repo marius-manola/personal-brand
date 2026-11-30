@@ -1,7 +1,8 @@
 import { getAllEssays } from '@/lib/server/essays.server';
 import { SITE_URL } from '@/lib/site';
 
-export const dynamic = 'force-dynamic';
+// Essays are read from disk at build time; the Cloudflare Worker has no source checkout.
+export const dynamic = 'force-static';
 
 function escapeXml(value: string) {
   return value
