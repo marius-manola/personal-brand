@@ -9,11 +9,6 @@ const nextConfig = {
   experimental: {
     mdxRs: true,
   },
-  // Local studio files are gitignored. Do not let unused vars in that
-  // dashboard fail the publish build that is supposed to verify the blog post.
-  eslint: {
-    ignoreDuringBuilds: process.env.NEXT_DIST_DIR === '.next-content-studio-build',
-  },
   typescript: {
     // Local studio routes are gitignored and never ship. Do not let a dashboard
     // typing nit stop a blog publish; Vercel still typechecks the public site.
